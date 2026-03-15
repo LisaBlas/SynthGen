@@ -1,36 +1,135 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SynthGen
 
-## Getting Started
+AI-Powered Synth Patch Generator - Turn text prompts into synthesizer patches.
 
-First, run the development server:
+## Features
+
+- 🎹 Generate synth patches from text descriptions
+- 🤖 Powered by OpenAI GPT-4o-mini
+- 🎨 Beautiful dark-themed UI
+- ⚡ Fast generation (<3 seconds)
+- 💰 Ultra-low cost (~$0.0001 per patch)
+
+## Tech Stack
+
+- **Frontend:** Next.js 14 + React + Tailwind CSS
+- **AI:** OpenAI GPT-4o-mini
+- **Backend:** Vercel Edge Functions
+- **Validation:** Zod
+
+## Quick Start
+
+### 1. Install Dependencies
+
+```bash
+npm install
+```
+
+### 2. Set Up Environment Variables
+
+Copy the example environment file and add your OpenAI API key:
+
+```bash
+cp .env.local.example .env.local
+```
+
+Then edit `.env.local` and add your OpenAI API key:
+
+```
+OPENAI_API_KEY=sk-proj-your-actual-key-here
+```
+
+Get your API key from: https://platform.openai.com/api-keys
+
+### 3. Run Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Usage
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Enter a description of the sound you want (e.g., "deadmau5 pluck", "lofi pad", "acid bass")
+2. Click "Generate Patch" or press Enter
+3. View your generated synth patch with all parameters
 
-## Learn More
+### Example Prompts
 
-To learn more about Next.js, take a look at the following resources:
+- `deadmau5 pluck` - Classic EDM pluck sound
+- `lofi pad` - Warm, atmospheric pad
+- `acid bass` - Classic 303-style bass
+- `dubstep wobble` - Heavy wobble bass
+- `80s synth lead` - Retro synth lead
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+synthgen/
+├── app/
+│   ├── page.tsx              # Main UI
+│   ├── layout.tsx            # Root layout
+│   ├── globals.css           # Global styles
+│   └── api/
+│       └── generate/
+│           └── route.ts      # OpenAI API route
+├── components/
+│   ├── PromptInput.tsx       # Text input + generate button
+│   ├── PatchDisplay.tsx      # Renders all modules
+│   ├── ModuleCard.tsx        # Single module display
+│   └── LoadingState.tsx      # Loading spinner
+├── lib/
+│   ├── schema.ts             # Zod validation schema
+│   ├── prompts.ts            # System prompt + examples
+│   └── types.ts              # TypeScript types
+└── .env.local                # Environment variables
+```
 
-## Deploy on Vercel
+## Deployment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Deploy to Vercel
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Push your code to GitHub
+2. Visit [vercel.com](https://vercel.com)
+3. Import your repository
+4. Add `OPENAI_API_KEY` environment variable in project settings
+5. Deploy!
+
+```bash
+# Or use Vercel CLI
+npx vercel deploy
+```
+
+## Cost Estimates
+
+- **Per generation:** ~$0.0001 (0.01¢)
+- **100 generations:** $0.01
+- **1,000 generations:** $0.10
+
+Very affordable for testing and prototyping!
+
+## Future Roadmap
+
+### Phase 2
+- Audio playback (Tone.js/Web Audio API)
+- .vital preset file export
+- Patch library (save/browse)
+
+### Phase 3
+- Interactive parameter controls
+- Multiple oscillators
+- Modulation routing visualization
+
+### Phase 4
+- User accounts + saved patches
+- Share patches via URL
+- Community patch library
+
+## License
+
+MIT
+
+## Author
+
+Built with Claude Code
